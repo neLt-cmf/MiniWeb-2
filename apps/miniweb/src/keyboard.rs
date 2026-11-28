@@ -56,7 +56,7 @@ pub fn layout(
     for row in 0..3 {
         for (column, letter) in rows[row].iter().enumerate() {
             let x = starts[row] + (column as i16 * (widths[row] as i16 + 2));
-            let y = 160 + row as i16 * 52;
+            let y = 190 + row as i16 * 52;
 
             keys[index] = key(
                 b,
