@@ -5,7 +5,8 @@ license = "MIT"
 version = "0.1.0"
 
 [dependencies]
-cmf-wp2-app = { path = "../../cmf-wp2-app" }
+cmf-wp2-app.workspace = true
+companion-rpc.workspace = true
 
 [[bin]]
 name = "miniweb"
