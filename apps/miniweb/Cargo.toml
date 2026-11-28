@@ -1,13 +1,13 @@
 [package]
 name = "miniweb"
-edition.workspace = true
-license.workspace = true
-version.workspace = true
+edition = "2024"
+license = "MIT"
+version = "0.1.0"
 
 [dependencies]
-cmf-wp2-app.workspace = true
-companion-rpc.workspace = true
+cmf-wp2-app = { path = "../../cmf-wp2-app" }
 
 [[bin]]
 name = "miniweb"
+test = false
 bench = false
