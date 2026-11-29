@@ -203,14 +203,17 @@ fn main(api: &'static Api) -> i32 {
                     mode = 0;
                     input_len = 0;
 
-                    if b.text(s.input_label, "")
+                    let result = b.text(s.input_label, "")
                         .and_then(|_| b.text(s.keyboard_title, "Введите текст — АБВ"))
                         .and_then(|_| b.flags(s.page, &[Flag::Hidden], &[]))
                         .and_then(|_| b.flags(s.keyboard_page, &[], &[Flag::Hidden]))
-                        .and_then(|_| b.submit(&lv))
-                        .is_err()
-                    {
-                        return -1;
+                        .and_then(|_| b.submit(&lv));
+
+                    if result.is_err() {
+                        b.clear();
+                        let _ = b.text(s.title, "Ошибка переключения");
+                        let _ = b.submit(&lv);
+                        keyboard_open = false;
                     }
                 } else if object == s.bookmarks.0 {
                     if b.text(s.title, "Закладки")
@@ -227,6 +230,7 @@ fn main(api: &'static Api) -> i32 {
                             b.flags(key, &[], &[Flag::Hidden])
                         } else {
                             b.flags(key, &[Flag::Hidden], &[])
+       
                         };
                         if result.is_err() {
                             return -1;
